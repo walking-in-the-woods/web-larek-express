@@ -7,6 +7,7 @@ import config from './config';
 import productRouter from './routes/product';
 import orderRouter from './routes/order';
 import authRouter from './routes/auth';
+import uploadRouter from './routes/upload';
 import errorHandler from './middlewares/error-handler';
 import { requestLogger, errorLogger } from './middlewares/logger';
 
@@ -32,6 +33,7 @@ app.use(requestLogger);
 app.use('/product', productRouter);
 app.use('/order', orderRouter);
 app.use('/auth', authRouter);
+app.use('/upload', uploadRouter);
 
 app.use(errorLogger);
 app.use(errorHandler);

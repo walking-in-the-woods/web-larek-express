@@ -2,16 +2,34 @@ import { Joi, celebrate, Segments } from 'celebrate';
 
 const objectIdSchema = Joi.string().hex().length(24);
 
+const imageSchema = Joi.object({
+  fileName: Joi.string().required(),
+  originalName: Joi.string().required(),
+});
+
 export const createProductValidator = celebrate({
   [Segments.BODY]: Joi.object({
     title: Joi.string().min(2).max(30).required(),
-    image: Joi.object({
-      fileName: Joi.string().required(),
-      originalName: Joi.string().required(),
-    }).required(),
+    image: imageSchema.required(),
     category: Joi.string().required(),
     description: Joi.string().optional(),
     price: Joi.number().allow(null).optional(),
+  }),
+});
+
+export const updateProductValidator = celebrate({
+  [Segments.BODY]: Joi.object({
+    title: Joi.string().min(2).max(30),
+    image: imageSchema,
+    category: Joi.string(),
+    description: Joi.string(),
+    price: Joi.number().allow(null),
+  }).min(1),
+});
+
+export const productIdValidator = celebrate({
+  [Segments.PARAMS]: Joi.object({
+    productId: objectIdSchema.required(),
   }),
 });
 
