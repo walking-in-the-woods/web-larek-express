@@ -1,9 +1,8 @@
-class InternalServerError extends Error {
-  public statusCode = 500;
+import AppError from './app-error';
 
+class InternalServerError extends AppError {
   constructor(message: string = 'Внутренняя ошибка сервера') {
-    super(message);
-    this.name = 'InternalServerError';
+    super(message, 500);
   }
 }
 

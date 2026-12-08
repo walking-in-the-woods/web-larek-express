@@ -8,6 +8,7 @@ import productRouter from './routes/product';
 import orderRouter from './routes/order';
 import authRouter from './routes/auth';
 import uploadRouter from './routes/upload';
+import errorNormalizer from './middlewares/error-normalizer';
 import errorHandler from './middlewares/error-handler';
 import { requestLogger, errorLogger } from './middlewares/logger';
 
@@ -36,6 +37,7 @@ app.use('/auth', authRouter);
 app.use('/upload', uploadRouter);
 
 app.use(errorLogger);
+app.use(errorNormalizer);
 app.use(errorHandler);
 
 app.listen(config.PORT, () => {

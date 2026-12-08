@@ -1,9 +1,8 @@
-class UnauthorizedError extends Error {
-  public statusCode = 401;
+import AppError from './app-error';
 
+class UnauthorizedError extends AppError {
   constructor(message: string = 'Необходима авторизация') {
-    super(message);
-    this.name = 'UnauthorizedError';
+    super(message, 401);
   }
 }
 

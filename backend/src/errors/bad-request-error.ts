@@ -1,9 +1,8 @@
-class BadRequestError extends Error {
-  public statusCode = 400;
+import AppError from './app-error';
 
+class BadRequestError extends AppError {
   constructor(message: string = 'Некорректный запрос') {
-    super(message);
-    this.name = 'BadRequestError';
+    super(message, 400);
   }
 }
 

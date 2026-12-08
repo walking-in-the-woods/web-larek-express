@@ -1,9 +1,8 @@
-class ConflictError extends Error {
-  public statusCode = 409;
+import AppError from './app-error';
 
+class ConflictError extends AppError {
   constructor(message: string = 'Конфликт данных') {
-    super(message);
-    this.name = 'ConflictError';
+    super(message, 409);
   }
 }
 

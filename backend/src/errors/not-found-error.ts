@@ -1,9 +1,8 @@
-class NotFoundError extends Error {
-  public statusCode = 404;
+import AppError from './app-error';
 
+class NotFoundError extends AppError {
   constructor(message: string = 'Не найдено') {
-    super(message);
-    this.name = 'NotFoundError';
+    super(message, 404);
   }
 }
 

@@ -68,11 +68,22 @@ const sendAuthResponse = (
   });
 };
 
-const persistRefreshToken = async (
+const addRefreshToken = async (
   user: HydratedDocument<IUser>,
   refreshToken: string,
 ): Promise<void> => {
   user.set('tokens', [...(user.tokens || []), { token: refreshToken }]);
+  await user.save();
+};
+
+const rotateRefreshToken = async (
+  user: HydratedDocument<IUser>,
+  oldToken: string,
+  newToken: string,
+): Promise<void> => {
+  // Удаляем использованный refresh, чтобы он не оставался валидным
+  const remaining = (user.tokens || []).filter((t) => t.token !== oldToken);
+  user.set('tokens', [...remaining, { token: newToken }]);
   await user.save();
 };
 
@@ -88,7 +99,7 @@ export const register = async (
     const user = await User.create({ name, email, password: hash });
 
     const { accessToken, refreshToken } = buildTokens(String(user._id));
-    await persistRefreshToken(user, refreshToken);
+    await addRefreshToken(user, refreshToken);
 
     sendAuthResponse(res, user, accessToken, refreshToken, 201);
   } catch (err) {
@@ -117,7 +128,7 @@ export const login = async (
     }
 
     const { accessToken, refreshToken } = buildTokens(String(user._id));
-    await persistRefreshToken(user, refreshToken);
+    await addRefreshToken(user, refreshToken);
 
     sendAuthResponse(res, user, accessToken, refreshToken);
   } catch (err) {
@@ -196,7 +207,7 @@ export const refreshAccessToken = async (
     const { accessToken, refreshToken: newRefresh } = buildTokens(
       String(user._id),
     );
-    await persistRefreshToken(user, newRefresh);
+    await rotateRefreshToken(user, refreshToken, newRefresh);
 
     sendAuthResponse(res, user, accessToken, newRefresh);
   } catch (err) {
