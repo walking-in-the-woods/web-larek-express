@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { faker } from '@faker-js/faker';
 import Product from '../models/product';
+import BadRequestError from '../errors/bad-request-error';
 
 const createOrder = async (
   req: Request,
@@ -15,13 +16,13 @@ const createOrder = async (
     if (products.length !== items.length) {
       const foundIds = products.map((p) => String(p._id));
       const missingId = items.find((id) => !foundIds.includes(id));
-      next(new Error(`Товар с id ${missingId} не найден`));
+      next(new BadRequestError(`Товар с id ${missingId} не найден`));
       return;
     }
 
     const notForSale = products.find((p) => p.price === null);
     if (notForSale) {
-      next(new Error(`Товар с id ${notForSale._id} не продается`));
+      next(new BadRequestError(`Товар с id ${notForSale._id} не продается`));
       return;
     }
 
@@ -30,7 +31,7 @@ const createOrder = async (
       0,
     );
     if (calculatedTotal !== total) {
-      next(new Error('Неверная сумма заказа'));
+      next(new BadRequestError('Неверная сумма заказа'));
       return;
     }
 

@@ -1,10 +1,11 @@
-import express, { Request, Response, NextFunction } from 'express';
+import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import path from 'path';
 import config from './config';
 import productRouter from './routes/product';
 import orderRouter from './routes/order';
+import errorHandler from './middlewares/error-handler';
 
 const app = express();
 
@@ -25,11 +26,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/product', productRouter);
 app.use('/order', orderRouter);
 
-// временный обработчик ошибок — заменим на шаге 5
-app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
-  console.error(err);
-  res.status(500).json({ message: 'Внутренняя ошибка сервера' });
-});
+app.use(errorHandler);
 
 app.listen(config.PORT, () => {
   console.log(`Server started on port ${config.PORT}`);
