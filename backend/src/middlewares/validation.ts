@@ -25,3 +25,18 @@ export const createOrderValidator = celebrate({
     items: Joi.array().items(objectIdSchema).min(1).required(),
   }),
 });
+
+export const loginValidator = celebrate({
+  [Segments.BODY]: Joi.object({
+    email: Joi.string().email().required(),
+    password: Joi.string().required(),
+  }),
+});
+
+export const registerValidator = celebrate({
+  [Segments.BODY]: Joi.object({
+    name: Joi.string().min(2).max(30).optional(),
+    email: Joi.string().email().required(),
+    password: Joi.string().min(6).required(),
+  }),
+});

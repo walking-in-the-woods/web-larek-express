@@ -1,10 +1,12 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import path from 'path';
 import config from './config';
 import productRouter from './routes/product';
 import orderRouter from './routes/order';
+import authRouter from './routes/auth';
 import errorHandler from './middlewares/error-handler';
 import { requestLogger, errorLogger } from './middlewares/logger';
 
@@ -20,14 +22,16 @@ mongoose
     process.exit(1);
   });
 
-app.use(cors());
+app.use(cors({ origin: config.ORIGIN_ALLOW, credentials: true }));
 app.use(express.json());
+app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(requestLogger);
 
 app.use('/product', productRouter);
 app.use('/order', orderRouter);
+app.use('/auth', authRouter);
 
 app.use(errorLogger);
 app.use(errorHandler);
