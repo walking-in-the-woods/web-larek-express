@@ -4,6 +4,7 @@ import cors from 'cors';
 import path from 'path';
 import config from './config';
 import productRouter from './routes/product';
+import orderRouter from './routes/order';
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/product', productRouter);
+app.use('/order', orderRouter);
 
 // временный обработчик ошибок — заменим на шаге 5
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
