@@ -1,5 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import Product from '../models/product';
+import Product, { IProduct } from '../models/product';
+
+type ProductBody = Omit<IProduct, '_id'>;
 
 export const getProducts = async (
   _req: Request,
@@ -15,13 +17,13 @@ export const getProducts = async (
 };
 
 export const createProduct = async (
-  req: Request,
+  req: Request<object, object, ProductBody>,
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
   try {
     const product = await Product.create(req.body);
-    res.json(product);
+    res.status(201).json(product);
   } catch (err) {
     next(err);
   }
